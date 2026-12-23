@@ -1,0 +1,20 @@
+name: daily-job
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 08:17 gio Viet Nam
+  workflow_dispatch:        # cho phep bam chay tay
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t docs-job .
+      - shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: docker run -e GEMINI_API_KEY docs-job | tee job.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: job-log
+          path: job.log

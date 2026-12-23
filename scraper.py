@@ -4,14 +4,20 @@ from pathlib import Path
 import requests
 from markdownify import markdownify
 
-API = "https://support.optisigns.com/api/v2/help_center/en-us/articles.json?per_page=40"
+API = "https://support.optisigns.com/api/v2/help_center/en-us/articles.json?per_page=100"
 OUT = Path("articles")
 
 
 def fetch_articles():
-    response = requests.get(API, timeout=30)
-    response.raise_for_status()  # bao loi ngay neu API tra ve 4xx/5xx
-    return response.json()["articles"]
+    """Di het tat ca cac trang ket qua."""
+    url, articles = API, []
+    while url:
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()  # bao loi ngay neu API tra ve 4xx/5xx
+        data = response.json()
+        articles += [a for a in data["articles"] if not a.get("draft")]
+        url = data.get("next_page")
+    return articles
 
 
 def save(article):
