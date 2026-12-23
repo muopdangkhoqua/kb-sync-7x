@@ -40,4 +40,4 @@ GitHub Actions runs the Docker image once a day (scheduled for 01:17 UTC): [job 
 
 ## Sample answer
 
-![Assistant answering with a cited URL](screenshot.png)
+![Assistant answering with a cited URL](Screenshot.png)
