@@ -39,5 +39,5 @@ Latest full store: 399 files, about 1,740 chunks. The chunk count is an estimate
 GitHub Actions runs the Docker image once a day (scheduled for 01:17 UTC): [job logs](../../actions/workflows/daily.yml). Each run also keeps `job.log` as an artifact.
 
 ## Sample answer
-
+AI Studio's tool list did not include File Search, so the assistant is configured in `ask.py` and the screenshot is taken from the terminal.
 ![Assistant answering with a cited URL](Screenshot.png)
